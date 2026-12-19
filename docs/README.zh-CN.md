@@ -8,7 +8,7 @@
 
 ![真实 Qwen 运行轨迹。读取处理卡并冲洗，寄送前保存检查点，新进程批准后完成寄送。](assets/resume-trace.zh-CN.png)
 
-ReplayMem 用一个文本打包任务展示 Agent 怎样从过去的成功经验里检索信息、在新观察出现时调整策略，以及如何在进程重启后继续执行。上图来自 RTX 5070 上的 [真实 Qwen 轨迹](../benchmarks/packing-resume.json)。项目也提供可断点续跑的 [ALFWorld 单卡评测管线](alfworld.md)。
+ReplayMem 用文本打包任务展示 Agent 如何检索经验、更新策略和跨进程继续执行。上图来自 RTX 5070 上的 [真实 Qwen 轨迹](../benchmarks/packing-resume.json)。[ALFWorld 单卡长跑](#alfworld-全量评测) 使用同一张显卡，完成 **6,019 局训练集轨迹采集与正式评估**，可按批次断点续跑。
 
 ## 快速开始
 
@@ -118,7 +118,15 @@ python -m replaymem.bench --runner graph --backend openai --url http://127.0.0.1
 
 ### ALFWorld 全量评测
 
-在训练集执行 3,553 局，采集到 849 条成功轨迹。正式评测覆盖官方 seen 140 个、unseen 134 个游戏，三种方法和三个种子，共 **2,466 局**。AdaMEM-LOW 在两个划分都优于 Synapse，分别高 **7.14** 和 **3.98 个百分点**。Unseen 上 LOW 相对无记忆净多成功 3 局，论文的完整排序未重现。 [本地协议与上游差异](alfworld.md) · [逐种子汇总](../benchmarks/alfworld-full-q4.json)
+管线将 AdaMEM 运行器适配到 Windows 本地 CUDA 推理和 WSL2 官方游戏环境。固定任务清单和推理协议，按批校验任务 ID 与结果，原子写入完整批次。中断后从磁盘复用已完成批次，两个检索组共用同一份成功轨迹库。
+
+| 阶段 | RTX 5070 单卡实测 |
+|---|---|
+| 轨迹采集与建库 | 在训练集执行 **3,553 局**，筛选 **849 条成功轨迹**建立检索索引 |
+| 全量配对评测 | 覆盖官方 seen 140 个、unseen 134 个游戏，三种模式、三个种子，共 **2,466 局** |
+| 长跑与恢复 | 落盘 **513 个完成批次**。从首个训练批次落盘到最终汇总跨约 **64.5 小时**，包含暂停与恢复 |
+
+AdaMEM-LOW 在两个划分都优于 Synapse，分别高 **7.14** 和 **3.98 个百分点**。Unseen 上 LOW 相对无记忆净多成功 3 局，论文的完整排序未重现。 [本地协议与上游差异](alfworld.md) · [逐种子汇总](../benchmarks/alfworld-full-q4.json)
 
 ## 许可与引用
 

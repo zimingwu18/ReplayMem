@@ -2,6 +2,8 @@
 
 This optional runner uses AdaMEM's upstream implementation with local adapters. The self-contained packing demo does not require the ALFWorld runtime.
 
+The recorded RTX 5070 run saved **513 complete batches**: 297 for training-set trajectory collection, 108 for seen evaluation, and 108 for unseen evaluation. The first saved training batch was written on December 15 at 20:06:53 and the final summary on December 18 at 12:35:31 (UTC+8, 2026). The resulting **64.5-hour wall-clock span** includes pauses and restarts. It is measured from the first saved output rather than estimated from GPU utilization. Completed batch outputs are checked against the manifest and reused on resume.
+
 | Mode | Seen local | Seen paper | Unseen local | Unseen paper |
 |---|---:|---:|---:|---:|
 | No memory | 23.33 ± 1.65% | 45.2% | 21.14 ± 2.83% | 46.8% |

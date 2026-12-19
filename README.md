@@ -8,7 +8,7 @@
 
 ![Recorded Qwen trace: inspect and rinse a parcel, pause before dispatch, and approve in a new process to complete the same task](docs/assets/resume-trace.png)
 
-ReplayMem uses a local packing simulator to make each decision, tool call, and recovery step inspectable. The image summarizes a [recorded Qwen run](benchmarks/packing-resume.json). Start below with a GPU-free fixture, or explore the [ALFWorld evaluation](docs/alfworld.md) and its 2,466 recorded episodes.
+ReplayMem uses a local packing simulator to make each decision, tool call, and recovery step inspectable. The image summarizes a [recorded Qwen run](benchmarks/packing-resume.json). The [single-GPU ALFWorld run](#alfworld-evaluation) completed **6,019 episodes** across training-set trajectory collection and paired evaluation, with resumable batches on one RTX 5070.
 
 ## Run the first example
 
@@ -100,7 +100,15 @@ Use `--limit 1` for a quick endpoint check. Set `REPLAYMEM_API_KEY` in the shell
 
 ## ALFWorld evaluation
 
-ReplayMem includes a resumable single-GPU pipeline built around the AdaMEM upstream runner. The completed run collected 849 successful training trajectories from 3,553 rollouts and evaluated 2,466 episodes across both official splits with three modes and three seeds. AdaMEM-LOW was 7.14 percentage points above Synapse on seen and 3.98 points above it on unseen. The full three-way ranking differed from the paper. [Results, protocol differences, and runner setup](docs/alfworld.md)
+The single-GPU pipeline adapts the AdaMEM runner for local Windows CUDA inference and WSL2 evaluation. It fixes the protocol and game manifests, verifies ordered task IDs, atomically saves complete batches, and resumes from disk after an interruption. Both retrieval modes use the same successful-trajectory bank.
+
+| Stage | Completed on one RTX 5070 |
+|---|---|
+| Training-set trajectory collection | **3,553 episodes**, yielding **849 successful trajectories** for indexing |
+| Paired evaluation | **2,466 episodes** across official seen and unseen splits, three modes, and three seeds |
+| Checkpointed execution | **513 completed batches**. About **64.5 hours elapsed** between the first saved training batch and the final summary, including pauses and restarts |
+
+AdaMEM-LOW was 7.14 percentage points above Synapse on seen and 3.98 points above it on unseen. The full three-way ranking differed from the paper. [Results, protocol differences, and runner setup](docs/alfworld.md)
 
 ## License and attribution
 
