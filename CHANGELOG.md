@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 candidate
+## 0.1.0
 
 - LangGraph packing agent with tool routing, memory refresh, approval checkpoints, and simulated tool receipts for crash recovery.
 - GPU-free demo and a regression test that restarts an agent after an interrupted tool commit.
