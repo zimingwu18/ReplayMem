@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](../LICENSE) [![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-purple)](https://github.com/zimingwu18/ReplayMem/releases/tag/v0.1.0)
 
-[快速开始](#快速开始) · [状态与恢复](#状态与恢复) · [实验结果](#实验结果) · [技术报告](technical-report.md) · [English](../README.md)
+[快速开始](#快速开始) · [Agent 记忆](#agent-记忆) · [状态与恢复](#状态与恢复) · [实验结果](#实验结果) · [技术报告](technical-report.md) · [English](../README.md)
 
 ![真实 Qwen 运行轨迹。读取处理卡并冲洗，寄送前保存检查点，新进程批准后完成寄送。](assets/resume-trace.zh-CN.png)
 
@@ -51,6 +51,20 @@ python -m unittest discover -s tests -v
 ```
 
 第一条运行四组共 24 局流程检查，每组成功 6 局。模拟后端的 token 字段为 `null`，重复评测时使用新输出文件名。第二条验证模拟寄送提交后立即强制退出的场景，恢复后只存在一条寄送回执。
+
+## Agent 记忆
+
+ReplayMem 从 12 条训练任务的成功轨迹建立只读经验库。开局静态检索按任务目标匹配整条轨迹。两个动态模式用当前观察匹配历史步骤，通过 Jaccard 相似度排序，再将观察和命中片段交给 Qwen 合成短期策略。下一次行动提示会附上这条策略。
+
+按需刷新组首步跳过检索，后续只有在**观察变化且仍有预算**时才重新生成策略，其余步骤沿用已有策略。四组评测比较无记忆、开局静态检索、逐步刷新和按需刷新。
+
+| 实测中 Agent 看到了什么 | 检索到的经验 | 传给行动模型的策略 |
+|---|---|---|
+| 花瓶的处理卡还没翻开 | 无 | 首步跳过刷新 |
+| 卡片显示需要冲洗 | `train-00` | `rinse` |
+| 冲洗完成，现场要求走备用寄送站 | `train-01` | `dispatch alternate` |
+
+[真实 Qwen 轨迹](../benchmarks/packing-resume.json) 逐步记录了 `retrieved_ids`、`refresh_reason`、`strategy` 和工具动作。[检索与刷新逻辑](../replaymem/bench.py) · [LangGraph 策略节点](../replaymem/graph_agent.py)
 
 ## 状态与恢复
 
