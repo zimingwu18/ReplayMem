@@ -1,6 +1,6 @@
 # ReplayMem
 
-**一个按需刷新策略、能跨进程恢复的 LangGraph Agent。**
+ReplayMem 是一个基于 LangGraph 的 Agent。遇到新情况时，它会查找过去成功的做法，再决定下一步怎么做。需要人工确认时，它可以先暂停，重启后从原来的位置继续。项目还包含一套可续跑的 ALFWorld 评测流程，用一张 RTX 5070 完成了 **3,553 局经验采集**和 **2,466 局评测**。
 
 [![CI](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](../LICENSE) [![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-purple)](https://github.com/zimingwu18/ReplayMem/releases/tag/v0.1.0)
 

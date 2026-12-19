@@ -1,6 +1,6 @@
 # ReplayMem
 
-**A LangGraph agent with budgeted memory refresh and cross-process recovery.**
+ReplayMem is a LangGraph agent that looks up what worked in past tasks and updates its strategy when it learns something new. It can pause before a tool action for approval, then pick up where it left off in a new process. The project also includes a resumable ALFWorld pipeline that ran **3,553 episodes to collect experience** and completed **2,466 evaluation episodes** on a single RTX 5070.
 
 [![CI](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-purple)](https://github.com/zimingwu18/ReplayMem/releases/tag/v0.1.0)
 
