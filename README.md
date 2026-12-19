@@ -2,7 +2,7 @@
 
 **A LangGraph agent with budgeted memory refresh and cross-process recovery.**
 
-[![CI](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![CI](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zimingwu18/ReplayMem/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Release v0.1.0](https://img.shields.io/badge/release-v0.1.0-purple)](https://github.com/zimingwu18/ReplayMem/releases/tag/v0.1.0)
 
 [Quickstart](#run-the-first-example) · [Benchmarks](#packing-benchmark-on-rtx-5070) · [Engineering report](docs/technical-report.md) · [中文版](docs/README.zh-CN.md)
 
