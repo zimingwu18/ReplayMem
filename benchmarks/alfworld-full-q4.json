@@ -1,0 +1,105 @@
+{
+  "run": "full-q4",
+  "hardware": "RTX 5070 12 GB",
+  "evaluation_episodes": 2466,
+  "train_rollouts": 3553,
+  "train_successes": 849,
+  "protocol_sha256": "81206b2a29e5faee1c6f20637c1acf4aa7f6a65d363c590f04e794edbf0fb36f",
+  "protocol": {
+    "block_size": 12,
+    "rounds": 3,
+    "upstream": "4ea93e239f8dbec2fa6013a28bc8555419037e12",
+    "policy": "Qwen3-4B-Instruct-2507 Q4_K_M",
+    "embedding": "Qwen3-Embedding-0.6B Q8_0",
+    "train_seed": 42,
+    "temperature": 0.7,
+    "context": 8192,
+    "actions_cap": 50,
+    "history_steps": 16,
+    "generated_tokens_cap": 256,
+    "top_k": 1,
+    "eval_seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "summary": {
+    "seen": {
+      "none": {
+        "n_per_round": 140,
+        "successes_by_round": [
+          34,
+          34,
+          30
+        ],
+        "mean_pct": 23.333333333333332,
+        "std_pct": 1.649572197684645,
+        "paper_mean_pct": 45.2,
+        "difference_pp": -21.86666666666667
+      },
+      "synapse": {
+        "n_per_round": 140,
+        "successes_by_round": [
+          29,
+          33,
+          35
+        ],
+        "mean_pct": 23.095238095238095,
+        "std_pct": 2.182178902359924,
+        "paper_mean_pct": 52.1,
+        "difference_pp": -29.004761904761907
+      },
+      "low": {
+        "n_per_round": 140,
+        "successes_by_round": [
+          43,
+          42,
+          42
+        ],
+        "mean_pct": 30.23809523809524,
+        "std_pct": 0.41239304942116123,
+        "paper_mean_pct": 54.0,
+        "difference_pp": -23.76190476190476
+      }
+    },
+    "unseen": {
+      "none": {
+        "n_per_round": 134,
+        "successes_by_round": [
+          24,
+          30,
+          31
+        ],
+        "mean_pct": 21.144278606965173,
+        "std_pct": 2.825327535224017,
+        "paper_mean_pct": 46.8,
+        "difference_pp": -25.655721393034824
+      },
+      "synapse": {
+        "n_per_round": 134,
+        "successes_by_round": [
+          24,
+          20,
+          28
+        ],
+        "mean_pct": 17.91044776119403,
+        "std_pct": 2.985074626865672,
+        "paper_mean_pct": 52.2,
+        "difference_pp": -34.289552238805975
+      },
+      "low": {
+        "n_per_round": 134,
+        "successes_by_round": [
+          31,
+          28,
+          29
+        ],
+        "mean_pct": 21.89054726368159,
+        "std_pct": 1.1399442027253335,
+        "paper_mean_pct": 58.2,
+        "difference_pp": -36.30945273631841
+      }
+    }
+  }
+}

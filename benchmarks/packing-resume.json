@@ -1,0 +1,136 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "mode": "gated",
+  "thread_id": "model-demo-20261218-131034",
+  "task": {
+    "id": "eval-01",
+    "item": "vase",
+    "procedure": "rinse",
+    "moved": true
+  },
+  "before_restart": {
+    "environment": {
+      "stage": 2,
+      "observation": "Procedure finished. Dispatch station: alternate.",
+      "success": false
+    },
+    "next": [
+      "review"
+    ],
+    "interrupts": [
+      {
+        "task": "eval-01",
+        "observation": "Procedure finished. Dispatch station: alternate.",
+        "action": "dispatch alternate"
+      }
+    ]
+  },
+  "resume_decision": "approved in a new process",
+  "after_restart": {
+    "status": "succeeded",
+    "environment": {
+      "stage": 2,
+      "observation": "Parcel dispatched.",
+      "success": true
+    },
+    "steps": [
+      {
+        "action": "inspect card",
+        "raw_action": "inspect card",
+        "valid": true,
+        "observation": "Packing desk. The parcel instruction card is face down.",
+        "available_actions": [
+          "inspect card",
+          "dispatch standard",
+          "dispatch alternate"
+        ],
+        "next_observation": "Card for vase. Required procedure: rinse.",
+        "progressed": true,
+        "strategy": "",
+        "refreshed": false,
+        "refresh_reason": null,
+        "retrieved_ids": [],
+        "tool": "read_card",
+        "operation_id": "step-1",
+        "replayed": false
+      },
+      {
+        "action": "rinse",
+        "raw_action": "rinse",
+        "valid": true,
+        "observation": "Card for vase. Required procedure: rinse.",
+        "available_actions": [
+          "rinse",
+          "scan",
+          "add padding",
+          "inspect card"
+        ],
+        "next_observation": "Procedure finished. Dispatch station: alternate.",
+        "progressed": true,
+        "strategy": "rinse",
+        "refreshed": true,
+        "refresh_reason": "observation_changed",
+        "retrieved_ids": [
+          "train-00"
+        ],
+        "tool": "process_parcel",
+        "operation_id": "step-2",
+        "replayed": false
+      },
+      {
+        "action": "dispatch alternate",
+        "raw_action": "dispatch alternate",
+        "valid": true,
+        "observation": "Procedure finished. Dispatch station: alternate.",
+        "available_actions": [
+          "dispatch standard",
+          "dispatch alternate",
+          "inspect card"
+        ],
+        "next_observation": "Parcel dispatched.",
+        "progressed": true,
+        "strategy": "dispatch alternate",
+        "refreshed": true,
+        "refresh_reason": "observation_changed",
+        "retrieved_ids": [
+          "train-01"
+        ],
+        "tool": "dispatch_parcel",
+        "operation_id": "step-3",
+        "replayed": false
+      }
+    ],
+    "calls": [
+      {
+        "kind": "action",
+        "seconds": 0.04216910002287477,
+        "prompt_tokens": 78,
+        "completion_tokens": 3
+      },
+      {
+        "kind": "strategy",
+        "seconds": 0.05044690001523122,
+        "prompt_tokens": 94,
+        "completion_tokens": 3
+      },
+      {
+        "kind": "action",
+        "seconds": 0.047493399993982166,
+        "prompt_tokens": 79,
+        "completion_tokens": 3
+      },
+      {
+        "kind": "strategy",
+        "seconds": 0.04005220002727583,
+        "prompt_tokens": 92,
+        "completion_tokens": 3
+      },
+      {
+        "kind": "action",
+        "seconds": 0.05117900000186637,
+        "prompt_tokens": 76,
+        "completion_tokens": 3
+      }
+    ]
+  }
+}

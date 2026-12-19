@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.build/
+.scratch-upstream/
+results/
+*.gguf
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env

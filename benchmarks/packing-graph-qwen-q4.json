@@ -1,0 +1,68 @@
+{
+  "backend": {
+    "hardware": "RTX 5070 12 GB",
+    "server": "llama.cpp b9000",
+    "quantization": "Q4_K_M"
+  },
+  "config": {
+    "backend": "openai",
+    "url": "http://127.0.0.1:8001/v1",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "limit": 48,
+    "seed": 42,
+    "temperature": 0,
+    "refresh_budget": 2,
+    "top_k": 1,
+    "max_steps": 6,
+    "runner": "graph"
+  },
+  "review_dispatch": false,
+  "checkpoint_database": ":memory:",
+  "episodes": 192,
+  "summary": {
+    "none": {
+      "n": 48,
+      "successes": 48,
+      "success_rate": 1,
+      "mean_calls": 3.0,
+      "mean_refreshes": 0,
+      "mean_seconds": 0.16571369999655872,
+      "p95_seconds": 0.19786509999539703,
+      "mean_tokens_per_episode": 240.66666666666666,
+      "invalid_actions": 0
+    },
+    "static": {
+      "n": 48,
+      "successes": 48,
+      "success_rate": 1,
+      "mean_calls": 3.0,
+      "mean_refreshes": 0,
+      "mean_seconds": 0.17379226249856097,
+      "p95_seconds": 0.23378489998867735,
+      "mean_tokens_per_episode": 477.6666666666667,
+      "invalid_actions": 0
+    },
+    "always": {
+      "n": 48,
+      "successes": 48,
+      "success_rate": 1,
+      "mean_calls": 6.0,
+      "mean_refreshes": 3,
+      "mean_seconds": 0.34040145833569113,
+      "p95_seconds": 0.46444450004491955,
+      "mean_tokens_per_episode": 540.375,
+      "invalid_actions": 0
+    },
+    "gated": {
+      "n": 48,
+      "successes": 48,
+      "success_rate": 1,
+      "mean_calls": 5.0,
+      "mean_refreshes": 2,
+      "mean_seconds": 0.26357870833210956,
+      "p95_seconds": 0.3539558000047691,
+      "mean_tokens_per_episode": 437.3333333333333,
+      "invalid_actions": 0
+    }
+  }
+}
